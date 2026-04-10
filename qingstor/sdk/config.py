@@ -25,6 +25,7 @@ default_config_file_content = (
     '# QingStor Services Configuration\n'
     'access_key_id: ""\n'
     'secret_access_key: ""\n'
+    'security_token: ""\n'
     'host: "qingstor.com"\n'
     'port: 443\n'
     'protocol: "https"\n'
@@ -39,7 +40,7 @@ default_config_file_content = (
 )
 
 config_items_map = [
-    "access_key_id", "secret_access_key", "host", "port",
+    "access_key_id", "secret_access_key", "security_token", "host", "port",
     "protocol", "connection_retries", "timeout", "log_level",
     "enable_virtual_host_style", "zone", "endpoint"
 ]
@@ -49,10 +50,11 @@ default_config_file = "~/.qingstor/config.yaml"
 
 class Config:
 
-    def __init__(self, access_key_id="", secret_access_key=""):
+    def __init__(self, access_key_id="", secret_access_key="", security_token=""):
         self.load_config()
         self.access_key_id = access_key_id
         self.secret_access_key = secret_access_key
+        self.security_token = security_token
 
     def __repr__(self):
         return "<Config %r>" % self.access_key_id

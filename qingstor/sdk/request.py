@@ -32,6 +32,7 @@ class Request:
         self.req = self.builder.parse()
         self.access_key_id = config.access_key_id
         self.secret_access_key = config.secret_access_key
+        self.security_token = config.security_token
         self.logger = logging.getLogger("qingstor-sdk")
         self.enable_virtual_host_style = config.enable_virtual_host_style
 
@@ -43,6 +44,8 @@ class Request:
             "Authorization"
         ] = f'QS {self.access_key_id}:{self.get_authorization()}'
         self.logger.debug(self.req.headers["Authorization"])
+        if self.security_token is not None and self.security_token != "":
+            self.req.headers["X-QS-Security-Token"] = self.security_token
         prepared = self.req.prepare()
         prepared.url = url_quote(prepared.url)
         return prepared
@@ -60,6 +63,9 @@ class Request:
             "access_key_id=%s" % self.access_key_id,
             "expires=%s" % str(expires)
         ]
+        if self.security_token is not None and self.security_token != "":
+            query.append("x-qs-security-token=%s" % self.security_token)
+
         if not req_query:
             query.pop(0)
         prepared.url = urlunparse((scheme, netloc, path, params, "", fragment)

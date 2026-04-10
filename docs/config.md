@@ -46,6 +46,17 @@ another_configuration.access_key_id = "ACCESS_KEY_ID"
 another_configuration.secret_access_key = "SECRET_ACCESS_KEY"
 ```
 
+Create configuration from Security Token
+
+``` python
+configuration = Config('ACCESS_KEY_ID', 'SECRET_ACCESS_KEY', 'SECURITY_TOKEN')
+
+another_configuration = Config()
+another_configuration.access_key_id = "ACCESS_KEY_ID"
+another_configuration.secret_access_key = "SECRET_ACCESS_KEY"
+another_configuration.security_token = "SECURITY_TOKEN"
+```
+
 Load user configuration
 
 ``` python
